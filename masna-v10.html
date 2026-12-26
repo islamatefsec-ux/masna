@@ -701,8 +701,9 @@ async function afterAuth(isNew) {
   base.settings.currentUserId = me.id;
   Store.data = base;
   Store.migrate();
-  FB._last = FB.snapshotState();
-  FB._lastMeta = JSON.stringify(FB._metaDoc());
+  // أول تحميل: نكتب كل المجموعات (عشان الهياكل الأساسية تتحفظ من أول مرة)
+  FB._last = {};
+  FB._lastMeta = '';
   try { await FB.setDoc(`factories/${FB.orgId}/users/${me.id}`, me); } catch (e) {}
   await Store.save(true);
   const ov = document.getElementById('loginOverlay'); if (ov) ov.remove();
