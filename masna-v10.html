@@ -401,7 +401,7 @@ const FB = {
   _lastMeta: '',
   _timer: null,
   _busy: false,
-  COLLS: ['items', 'boms', 'warehouses', 'moves', 'workorders', 'routings', 'workers', 'shifts', 'attendance', 'machines', 'maintenance', 'qc', 'customers', 'suppliers', 'salesOrders', 'purchaseOrders', 'invoices', 'expenses', 'cashAccounts', 'accounts', 'journal', 'users', 'audit'],
+  COLLS: ['items', 'boms', 'warehouses', 'moves', 'workorders', 'routings', 'workers', 'shifts', 'attendance', 'machines', 'maintenance', 'qc', 'customers', 'suppliers', 'salesOrders', 'purchaseOrders', 'invoices', 'expenses', 'cashAccounts', 'accounts', 'journal', 'receipts', 'users', 'audit'],
   CHUNK: 600000,
 
   /* ---------- config ---------- */
@@ -970,7 +970,7 @@ const Store = {
     if (!fb.apiKey) fb.apiKey = '';
     if (!fb.authDomain) fb.authDomain = 'masna-app.firebaseapp.com';
     d.settings.firebase = fb;
-    ['items', 'boms', 'warehouses', 'moves', 'workorders', 'routings', 'workers', 'shifts', 'attendance', 'machines', 'maintenance', 'qc', 'customers', 'suppliers', 'salesOrders', 'purchaseOrders', 'invoices', 'expenses', 'cashAccounts', 'accounts', 'journal', 'users', 'audit'].forEach((k) => { if (!Array.isArray(d[k])) d[k] = []; });
+    ['items', 'boms', 'warehouses', 'moves', 'workorders', 'routings', 'workers', 'shifts', 'attendance', 'machines', 'maintenance', 'qc', 'customers', 'suppliers', 'salesOrders', 'purchaseOrders', 'invoices', 'expenses', 'cashAccounts', 'accounts', 'journal', 'receipts', 'users', 'audit'].forEach((k) => { if (!Array.isArray(d[k])) d[k] = []; });
     if (!d.counters) d.counters = { wo: 1000, invoice: 5000, so: 500, po: 300, journal: 0, item: 100 };
   },
   save(immediate) {
