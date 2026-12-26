@@ -1353,8 +1353,9 @@ Views.dashboard = function () {
     { t: 'خلص', n: d.workorders.filter((w) => w.status === 'finished').length, cls: 'ok' }
   ];
 
-  const fbBanner = Cloud.enabled() ? '' : `<div class="update-bar" style="margin-bottom:14px;justify-content:space-between">
-    <span>${icon('cloud')} ${(typeof FB !== 'undefined' && FB.user && FB.orgId) ? 'البيانات محفوظة على Firebase — كل الفريق بيشتغل على نفس المصنع.' : 'البيانات محفوظة على الجهاز ده.'}</span>
+  const cloudLive = (typeof FB !== 'undefined' && FB.user && FB.orgId);
+  const fbBanner = cloudLive ? '' : `<div class="update-bar" style="margin-bottom:14px;justify-content:space-between">
+    <span>${icon('cloud')} البيانات محفوظة على الجهاز ده.</span>
     <button class="btn btn-sm btn-primary" onclick="openFirebaseModal()">ربط Firebase</button></div>`;
   return `${fbBanner}<div class="kpis">
     ${kpi('blue', 'gear', fmtNum(wip.length), 'أوامر تشغيل مفتوحة', `${fmtNum(planned.length)} مخطط · ${fmtNum(doneToday.length)} خلص النهاردة`)}
